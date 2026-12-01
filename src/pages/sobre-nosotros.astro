@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Sobre nosotros', path: '/sobre-nosotros/' }];
+---
+<Base
+  title="Sobre nosotros · Cartera Flaca"
+  description="Quién hace Cartera Flaca, cómo escribimos las guías para guardar tarjetas de lealtad en el celular y cómo hacemos las recomendaciones."
+  path="/sobre-nosotros/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Quiénes somos</h1>
+    <p>Cartera Flaca es un sitio hecho por un equipo editorial que escribe para la gente que junta tarjetas de lealtad: la del café, la de la farmacia, la del súper. Lo hicimos para que saques ese bulto de tarjetas del bolsillo y las lleves en el celular sin perder lo que acumulaste.</p>
+    <p class="propiedad"></p>
+    <h2>Qué encuentras aquí</h2>
+    <ul>
+      <li>Guías por teléfono: <a href="/tarjeta-de-lealtad-en-iphone/">tarjeta de lealtad en iPhone</a> y <a href="/tarjeta-de-lealtad-en-android/">en Android</a>.</li>
+      <li>El método completo: <a href="/guardar-tarjetas-de-lealtad-en-el-celular/">guardar tus tarjetas en el celular en 3 pasos</a>.</li>
+      <li>Una herramienta que corre en tu navegador para <a href="/pasar-tarjeta-de-plastico-al-celular/">pasar tus tarjetas de plástico al celular</a>.</li>
+      <li>Para dueños de negocio: <a href="/emitir-tarjeta-de-lealtad-para-mi-negocio/">cómo emitir tu propia tarjeta de lealtad</a>.</li>
+    </ul>
+    <h2>Cómo escribimos</h2>
+    <ul>
+      <li><b>No inventamos datos.</b> No publicamos cifras, precios ni estadísticas que no podamos comprobar.</li>
+      <li><b>Los teléfonos cambian.</b> Los nombres de botones y menús cambian con cada versión. Por eso explicamos el camino general y te decimos dónde comprobar la versión al día: en la ayuda de tu propio teléfono o de tu billetera.</li>
+      <li><b>Sin tiendas ni marcas de ejemplo.</b> Hablamos de tipos de tarjeta y de negocio, no de cadenas reales.</li>
+    </ul>
+    <h2>Cómo hacemos las recomendaciones</h2>
+    <p>Cuando recomendamos una herramienta para negocios, la nombramos, contamos también lo que no tiene y marcamos el enlace como patrocinado. Las guías son gratis y sirven aunque nunca uses lo que recomendamos.</p>
+    <h2>Contacto</h2>
+    <p>¿Ves un error o un botón que cambió de nombre en tu teléfono? Escríbenos a <a href="mailto:hola@tarjetasdigitalesdelealtad.com">hola@tarjetasdigitalesdelealtad.com</a>.</p>
+  </article>
+</Base>

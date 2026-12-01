@@ -1,0 +1,17 @@
+{
+  "name": "tarjetasdigitalesdelealtad",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/bagel-fat-one": "^5.3.0",
+    "@fontsource/rethink-sans": "^5.3.0",
+    "astro": "7.4.13"
+  },
+  "type": "module"
+}

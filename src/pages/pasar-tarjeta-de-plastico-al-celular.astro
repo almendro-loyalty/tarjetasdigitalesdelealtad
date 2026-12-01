@@ -1,0 +1,249 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const path = '/pasar-tarjeta-de-plastico-al-celular/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Pasar tarjeta de plástico al celular', path }];
+const ejemplo = [
+  { n: 'Café de la esquina', t: 'sellos', d: 'nose' },
+  { n: 'Farmacia', t: 'codigo', d: 'si' },
+  { n: 'Supermercado', t: 'codigo', d: 'nose' },
+  { n: 'Panadería', t: 'sellos', d: 'no' },
+];
+const faq = [
+  { q: '¿Sirve tomarle una foto a la tarjeta?', a: 'Como recordatorio, sí; como tarjeta, no siempre. Muchos lectores no leen bien una foto con reflejos, y la foto se pierde entre las demás de tu galería. Si tu tarjeta tiene código, guárdalo en la billetera del teléfono o pide el pase del negocio.' },
+  { q: '¿La herramienta guarda mis tarjetas?', a: 'No. Todo pasa en tu navegador: no mandamos ni guardamos lo que escribes. Si cierras la página, la lista se borra.' },
+  { q: '¿Qué hago con la tarjeta de plástico cuando ya la pasé?', a: 'Espera a probar la versión del celular en caja. Cuando funcione, córtala por la mitad, sobre todo por el código, y tírala.' },
+];
+---
+<Base
+  title="Pasar tarjeta de plástico al celular: vacía tu cartera"
+  description="Anota tus tarjetas de lealtad de plástico y te decimos cuáles pasan hoy al celular, cuáles hay que pedir en caja y cuáles se quedan. iPhone o Android."
+  path={path}
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>Pasa tus tarjetas de plástico al celular, una por una</h1>
+  <p class="lead">Anota las tarjetas que traes en la cartera. La herramienta te dice qué hacer con cada una según tu teléfono, y cuántas quedan en el plástico al final.</p>
+
+  <section class="bolsillo herr" id="herramienta" aria-label="Herramienta para vaciar tu cartera">
+    <div class="papel">
+      <form id="vc" novalidate>
+        <p class="lbl">1. ¿Qué teléfono tienes?</p>
+        <div class="chips" role="group" aria-label="Tu teléfono">
+          <button type="button" class="chip" data-tel="iphone" aria-pressed="false">iPhone</button>
+          <button type="button" class="chip" data-tel="android" aria-pressed="true">Android</button>
+        </div>
+        <p class="lbl">2. Tus tarjetas <span class="ejemplo">Ejemplo: cámbialas por las tuyas</span></p>
+        <ul class="filas" id="filas">
+          {ejemplo.map((e) => (
+            <li class="fila">
+              <label class="vh-l">Negocio<input type="text" name="n" value={e.n} maxlength="40" autocomplete="off"></label>
+              <label class="vh-l">Qué tiene<select name="t">
+                <option value="codigo" selected={e.t === 'codigo'}>Código de barras o QR</option>
+                <option value="numero" selected={e.t === 'numero'}>Solo un número</option>
+                <option value="sellos" selected={e.t === 'sellos'}>Sellos en papel</option>
+              </select></label>
+              <label class="vh-l">¿Versión digital?<select name="d">
+                <option value="si" selected={e.d === 'si'}>Sí tiene</option>
+                <option value="nose" selected={e.d === 'nose'}>No sé</option>
+                <option value="no" selected={e.d === 'no'}>No tiene</option>
+              </select></label>
+              <button type="button" class="quitar" aria-label="Quitar esta tarjeta">×</button>
+            </li>
+          ))}
+        </ul>
+        <p class="acciones"><button type="button" class="btn sec2 mini" id="mas">+ Otra tarjeta</button> <button type="submit" class="btn">Vaciar mi cartera</button></p>
+      </form>
+    </div>
+
+    <div id="res" class="res" aria-live="polite" hidden>
+      <div class="ba">
+        <div class="ba-col"><small>en la cartera</small><div class="gorda" id="r-gorda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span class="cuero"></span></div><p class="cifra" id="r-cartera"></p></div>
+        <div class="flecha" aria-hidden="true">→</div>
+        <div class="ba-col"><small>en el celular</small><div class="cel" id="r-cel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><p class="cifra" id="r-celular"></p></div>
+      </div>
+      <p class="resumen" id="r-frase"></p>
+      <p style="text-align:center;margin:0 0 12px"><span class="etiqueta">tarjetas de plástico: <b id="r-plastico">0</b></span></p>
+      <ol class="plan" id="r-plan"></ol>
+    </div>
+  </section>
+
+  <Transicion campaign="pasar-tarjeta-de-plastico-al-celular" id="transicion" oculto />
+
+  <article class="prosa">
+    <h2>Cómo decide la herramienta</h2>
+    <p>Para cada tarjeta, la herramienta se hace tres preguntas: ¿qué teléfono tienes?, ¿qué trae impreso la tarjeta? y ¿el negocio tiene versión digital? Con eso pone cada tarjeta en uno de tres lugares:</p>
+    <ul>
+      <li><b>Al celular hoy:</b> el negocio tiene versión digital, o la tarjeta tiene código y tu billetera te deja escanearlo.</li>
+      <li><b>Pregunta en caja:</b> no sabes si el negocio tiene versión digital y, sin ella, no hay forma segura de pasarla.</li>
+      <li><b>Se queda en la cartera:</b> por ahora no hay camino. La terminas, la canjeas o esperas a que el negocio tenga versión digital.</li>
+    </ul>
+    <p class="nota-caja">La herramienta da un camino general. Los botones exactos cambian según tu teléfono y tu país: si algo no coincide, revisa la guía de <a href="/tarjeta-de-lealtad-en-iphone/">iPhone</a> o la de <a href="/tarjeta-de-lealtad-en-android/">Android</a>.</p>
+
+    <h2>Pasar una tarjeta de plástico al celular: las 3 maneras</h2>
+    <p>Que la tarjeta «pase» al celular puede significar tres cosas muy distintas. Vale la pena saber cuál estás haciendo:</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Manera</th><th>Qué guardas</th><th>Lo acumulado</th><th>Cuándo usarla</th></tr></thead>
+      <tbody>
+        <tr><td>Pase del negocio</td><td>Tu cuenta, con el logo de la tienda</td><td>Se ve y se actualiza en el teléfono</td><td>Siempre que el negocio lo ofrezca</td></tr>
+        <tr><td>Escanear el código</td><td>El código de tu plástico</td><td>Lo ves en la tienda, no en el teléfono</td><td>Cuando no hay pase y tu billetera lo permite</td></tr>
+        <tr><td>Foto de la tarjeta</td><td>Una imagen en tu galería</td><td>Nada</td><td>Solo como recordatorio del número</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Un ejemplo, tarjeta por tarjeta</h2>
+    <p><span class="ejemplo">Ejemplo</span> Estas son las cuatro tarjetas que trae la herramienta al abrir. Con un teléfono Android, así se reparten:</p>
+    <ul>
+      <li><b>Farmacia</b> (código y versión digital): pides el pase en caja y queda en tu billetera. Al celular hoy.</li>
+      <li><b>Supermercado</b> (código, no sabes si hay versión digital): escaneas el código para salir del paso y en la siguiente compra preguntas por el pase. Al celular hoy.</li>
+      <li><b>Café de la esquina</b> (sellos en papel, no sabes): no hay nada que escanear. Preguntas si tienen tarjeta en el celular y si te pasan tus sellos.</li>
+      <li><b>Panadería</b> (sellos en papel, sin versión digital): la terminas y canjeas tu premio. Se queda en la cartera, por ahora.</li>
+    </ul>
+    <p>Con un iPhone cambia una sola cosa: el supermercado pasa a «pregunta en caja», porque sin el pase del negocio Wallet no tiene dónde guardarla. Así, de cuatro tarjetas de plástico pasas a dos o a tres. Y cada vez que un negocio estrena su versión digital, sale una más de la cartera.</p>
+
+    <h2>Las 4 preguntas antes de soltar el plástico</h2>
+    <ol>
+      <li><b>¿Cuánto llevas?</b> Anota tus sellos o tu saldo. Si algo sale mal, tienes cómo reclamar.</li>
+      <li><b>¿Tu cuenta tiene tu nombre, correo o teléfono?</b> Si sí, la versión digital suele traer lo que llevas. Si la tarjeta es anónima, pregunta cómo pasarlo.</li>
+      <li><b>¿El lector de la tienda lee pantallas?</b> Lo sabrás en tu siguiente compra. Si no, da tu número.</li>
+      <li><b>¿Cómo se canjea el premio?</b> Pregunta si para canjear necesitas el plástico o basta con el celular.</li>
+    </ol>
+
+    <h2>¿Y si tienes muchas tarjetas?</h2>
+    <p>No las pases todas el mismo día. Empieza por las de los negocios a los que vas cada semana: son las que más usas y las que más te conviene llevar siempre. Las de los lugares a los que vas una vez al año pueden esperar, o quizá ya no valga la pena guardarlas. Anota en la herramienta solo las primeras cinco, sigue el plan y, cuando las hayas probado en caja, vuelve por las siguientes.</p>
+
+    <h2>Cuando la tienda te pasa tus sellos</h2>
+    <p>Si tu tarjeta es de sellos en papel y el negocio estrena versión digital, pide que te pasen los sellos que ya llevas. Muchos negocios lo hacen si les muestras la tarjeta de papel; lo normal es que la marquen o se la queden para que no se use dos veces. Si no te los pueden pasar, termina la de papel antes de empezar la del celular.</p>
+
+    <h2>Qué hacer con el plástico al final</h2>
+    <p>Cuando la versión del celular funcione en caja y veas lo que llevas acumulado, el plástico ya no te sirve. Córtalo por el código y por el número antes de tirarlo. Así nadie puede usar tu cuenta con una tarjeta que encontró en la basura.</p>
+    <p>¿Prefieres el método completo, sin herramienta? Lee cómo <a href="/guardar-tarjetas-de-lealtad-en-el-celular/">guardar tus tarjetas de lealtad en el celular en 3 pasos</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Sigue path={path} />
+</Base>
+
+<style is:global>
+.herr{margin:18px 0 26px}
+.herr .papel{position:relative}
+.lbl{font-weight:800;margin:0 0 8px}
+.chips{display:flex;gap:8px;margin:0 0 16px}
+.chip{font:800 16px var(--ft);min-height:44px;padding:8px 18px;border:2px solid var(--c1);background:transparent;color:var(--c1);border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--c1);color:var(--c5)}
+.filas{list-style:none;padding:0;margin:0 0 10px}
+.fila{display:grid;grid-template-columns:1.3fr 1fr 1fr 44px;gap:8px;align-items:end;margin:0 0 10px;padding:0 0 10px;border-bottom:1.5px dashed #23463c55}
+.vh-l{display:block;font-size:13px;font-weight:700;color:#3d5a51}
+.fila input,.fila select{display:block;width:100%;min-height:44px;margin-top:2px;font:400 16px var(--ft);color:var(--c1);background:#fff;border:2px solid #23463c40;border-radius:8px;padding:6px 8px}
+.fila input:focus,.fila select:focus{border-color:var(--c1);outline:none}
+.quitar{width:44px;height:44px;border-radius:50%;border:2px solid var(--c1);background:transparent;color:var(--c1);font:800 22px/1 var(--ft);cursor:pointer}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.btn.sec2{background:transparent;color:var(--c1);box-shadow:inset 0 0 0 2px var(--c1)}
+.res{margin-top:18px}
+.cifra{font:400 28px/1 var(--fd);color:var(--c2);margin:8px 0 0}
+.resumen{font-size:18px;text-align:center;margin:10px 0 8px}
+.plan{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plan li{background:var(--c5);color:var(--c1);border-radius:10px;padding:12px 14px;margin:0;border-left:8px solid var(--c4)}
+.plan li.cel-ok{border-left-color:var(--c2)}
+.plan li.pregunta{border-left-color:var(--c3)}
+.plan b{display:block;font-size:17px}
+.plan em{font-style:normal;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#7a3a12}
+.gorda i.fuera{opacity:0;transform:translateX(60px) rotate(0)}
+.cel b.vacia{opacity:.12}
+@media (max-width:620px){
+  .fila{grid-template-columns:1fr 1fr 44px}
+  .fila label:first-child{grid-column:1/-1}
+}
+</style>
+
+<script>
+type Fila = { n: string; t: string; d: string };
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const form = $('#vc') as HTMLFormElement;
+const filas = $('#filas');
+const trans = $('#transicion');
+let tel = 'android';
+const W = () => (tel === 'iphone' ? 'Wallet de tu iPhone' : 'la billetera de tu Android');
+
+form.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) =>
+  b.addEventListener('click', () => {
+    tel = b.dataset.tel || 'android';
+    form.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    if (!$('#res').hidden) run();
+  })
+);
+filas.addEventListener('click', (e) => {
+  const t = e.target as HTMLElement;
+  if (t.classList.contains('quitar') && filas.children.length > 1) t.closest('li')?.remove();
+});
+$('#mas').addEventListener('click', () => {
+  const li = filas.lastElementChild!.cloneNode(true) as HTMLElement;
+  (li.querySelector('input') as HTMLInputElement).value = '';
+  (li.querySelector('select[name=t]') as HTMLSelectElement).value = 'codigo';
+  (li.querySelector('select[name=d]') as HTMLSelectElement).value = 'nose';
+  filas.append(li);
+  (li.querySelector('input') as HTMLInputElement).focus();
+});
+
+function plan(f: Fila): [string, string, string] {
+  const and = tel === 'android';
+  if (f.d === 'si') return ['cel-ok', 'Al celular hoy', `Pide en caja el QR o el enlace del pase y guárdalo en ${W()}. Lo acumulado se ve en el teléfono.`];
+  if (f.t === 'codigo' && and)
+    return ['cel-ok', 'Al celular hoy', f.d === 'nose'
+      ? 'Escanea el código en tu billetera para salir del paso, y en tu siguiente compra pregunta si tienen pase digital: es mejor.'
+      : 'Escanea el código de barras o QR en tu billetera. Lo acumulado lo sigues viendo en la tienda.'];
+  if (f.d === 'nose')
+    return ['pregunta', 'Pregunta en caja', f.t === 'sellos'
+      ? 'Pregunta si tienen la tarjeta en el celular y si te pasan los sellos que ya llevas.'
+      : `Pregunta si tienen pase para ${W()}. Si no, quédate con el plástico solo para esta tienda.`];
+  if (f.t === 'sellos') return ['', 'Se queda en la cartera', 'Termínala y canjea tu premio. Cuando el negocio tenga versión digital, pide que te pasen los sellos.'];
+  return ['', 'Se queda en la cartera', and
+    ? 'Sin pase y sin código no hay camino seguro. Si tu billetera deja escribir el número, pruébalo y confirma en caja antes de tirar el plástico.'
+    : 'Sin pase del negocio, Wallet no tiene dónde guardarla. Guárdala tú en la cartera y pregunta de vez en cuando si ya tienen versión digital.'];
+}
+
+function run() {
+  const lista: Fila[] = [...filas.children].map((li) => ({
+    n: ((li.querySelector('input') as HTMLInputElement).value || '').trim() || 'Tarjeta sin nombre',
+    t: (li.querySelector('select[name=t]') as HTMLSelectElement).value,
+    d: (li.querySelector('select[name=d]') as HTMLSelectElement).value,
+  }));
+  const ol = $('#r-plan');
+  ol.textContent = '';
+  let cel = 0, preg = 0, queda = 0;
+  for (const f of lista) {
+    const [cls, donde, txt] = plan(f);
+    if (cls === 'cel-ok') cel++; else if (cls === 'pregunta') preg++; else queda++;
+    const li = document.createElement('li');
+    if (cls) li.className = cls;
+    const em = document.createElement('em'); em.textContent = donde;
+    const b = document.createElement('b'); b.textContent = f.n;
+    li.append(em, b, txt);
+    ol.append(li);
+  }
+  const total = lista.length, plastico = preg + queda;
+  $('#r-cartera').textContent = `${total} → ${plastico}`;
+  $('#r-celular').textContent = String(cel);
+  $('#r-plastico').textContent = String(plastico);
+  const s = (n: number, a: string, b: string) => `${n} ${n === 1 ? a : b}`;
+  $('#r-frase').textContent = `De ${s(total, 'tarjeta', 'tarjetas')}, ${s(cel, 'pasa', 'pasan')} hoy al celular` +
+    (preg ? `, ${s(preg, 'depende', 'dependen')} de lo que te digan en caja` : '') +
+    (queda ? ` y ${s(queda, 'se queda', 'se quedan')} en la cartera` : '') + '.';
+  const fuera = 5 - Math.min(plastico, 5);
+  $('#r-gorda').querySelectorAll('i').forEach((i, k) => i.classList.toggle('fuera', k < fuera));
+  $('#r-cel').querySelectorAll('b').forEach((b, k) => b.classList.toggle('vacia', k >= Math.min(cel, 5)));
+  $('#res').hidden = false;
+  trans.hidden = false;
+}
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  run();
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#res').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+});
+</script>

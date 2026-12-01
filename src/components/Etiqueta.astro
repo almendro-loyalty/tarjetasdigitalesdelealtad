@@ -1,0 +1,5 @@
+---
+interface Props { n?: number | string; texto?: string }
+const { n = 0, texto = 'tarjetas de plástico:' } = Astro.props;
+---
+<p class="etiqueta-wrap"><span class="etiqueta">{texto} <b>{n}</b></span></p>

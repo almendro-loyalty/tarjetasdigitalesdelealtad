@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Etiqueta from '../components/Etiqueta.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/guardar-tarjetas-de-lealtad-en-el-celular/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Guardar tarjetas en el celular', path }];
+const pasos = [
+  { name: 'Vacía la cartera sobre la mesa', text: 'Saca todas tus tarjetas de lealtad y sepáralas en tres montones: las que tienen código de barras o QR, las que solo tienen un número y las de sellos en papel.' },
+  { name: 'Pide o busca la versión digital de cada una', text: 'En la caja, en la página o en el correo de cada negocio, busca el botón para agregar la tarjeta a la billetera de tu teléfono. Si no existe y la tarjeta tiene código, guárdalo en una billetera que lo permita.' },
+  { name: 'Prueba en caja y recién después tira el plástico', text: 'La siguiente vez que compres, muestra el celular en lugar del plástico. Si te lo leen y lo acumulado aparece, ya puedes deshacerte de la tarjeta.' },
+];
+const faq = [
+  { q: '¿Cuántas tarjetas de lealtad puedo guardar en el celular?', a: 'Las billeteras del teléfono no suelen poner un límite práctico para tarjetas de lealtad. El límite real es tu orden: si guardas tarjetas que no usas, te cuesta encontrar las que sí.' },
+  { q: '¿Qué pasa si cambio de celular?', a: 'Los pases que te dio un negocio suelen volver cuando entras con la misma cuenta en el teléfono nuevo, si tenías activada la copia de seguridad. Antes de cambiar, revisa que esté activada y, si una tarjeta no vuelve, pídela de nuevo en el negocio.' },
+  { q: '¿Es seguro mostrar el celular en caja?', a: 'Una tarjeta de lealtad no es una tarjeta de pago: muestra un código para identificar tu cuenta en esa tienda. Aun así, no compartas capturas de tus códigos en redes ni con desconocidos.' },
+];
+---
+<Base
+  title="Guardar tarjetas de lealtad en el celular: 3 pasos"
+  description="Guarda tus tarjetas de lealtad en el celular en 3 pasos: sepáralas, pide la versión digital de cada una y prueba en caja antes de tirar el plástico."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Guardar tarjetas de lealtad en el celular', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>Guarda tus tarjetas de lealtad en el celular en 3 pasos</h1>
+  <p class="lead">Un sábado por la tarde, una mesa y tu cartera. En media hora puedes tener tus tarjetas de lealtad en el teléfono, sin perder lo que llevas acumulado en cada tienda.</p>
+  <Etiqueta n={0} />
+
+  <article class="prosa">
+    <h2>Lo que necesitas</h2>
+    <ul>
+      <li>Tu teléfono, con la billetera que trae instalada (Wallet en iPhone; en Android, la billetera de Google u otra que uses).</li>
+      <li>Todas tus tarjetas de lealtad, incluidas las que «nunca usas».</li>
+      <li>Una hoja o una nota en el teléfono para apuntar lo que llevas acumulado en cada una.</li>
+    </ul>
+
+    <h2>Los 3 pasos</h2>
+    <ol class="pasos">
+      <li>
+        <h3>{pasos[0].name}</h3>
+        <p>Saca todas las tarjetas y haz tres montones. El montón decide el camino de cada tarjeta:</p>
+        <div class="tabla"><table>
+          <thead><tr><th>Montón</th><th>Cómo la reconoces</th><th>Camino al celular</th></tr></thead>
+          <tbody>
+            <tr><td>Con código</td><td>Tiene código de barras o QR impreso</td><td>Pase del negocio o, si tu billetera lo permite, escanear el código</td></tr>
+            <tr><td>Solo número</td><td>Tiene un número de socio, sin código</td><td>Pase del negocio o la app de la tienda; si no hay, pregunta en caja</td></tr>
+            <tr><td>Sellos de papel</td><td>La marcan con sello o a mano</td><td>Solo si el negocio tiene versión digital; si no, termínala</td></tr>
+          </tbody>
+        </table></div>
+        <p>Aparta también las tarjetas de negocios a los que ya no vas. Si tienen algo acumulado, canjéalo o regálalo a alguien que sí vaya; si no, esas ya se fueron.</p>
+      </li>
+      <li>
+        <h3>{pasos[1].name}</h3>
+        <p>Empieza por los negocios a los que vas cada semana. Busca la versión digital en este orden:</p>
+        <ol>
+          <li><b>En caja:</b> pregunta «¿Tienen la tarjeta para guardar en el celular?». Muchas veces hay un QR junto a la caja.</li>
+          <li><b>En la página o en el correo del negocio:</b> busca un botón como «Agregar a Wallet» o «Guardar en el teléfono».</li>
+          <li><b>En la app del negocio,</b> si ya la tienes: a veces adentro hay un botón para pasar la tarjeta a la billetera del teléfono.</li>
+        </ol>
+        <p>Si no hay versión digital y tu tarjeta tiene código, en Android puedes intentar guardarlo tú: lo explicamos en la <a href="/tarjeta-de-lealtad-en-android/">guía de Android</a>. En iPhone, lee la <a href="/tarjeta-de-lealtad-en-iphone/">guía de iPhone</a> para ver qué opciones tienes.</p>
+      </li>
+      <li>
+        <h3>{pasos[2].name}</h3>
+        <p>No tires nada el mismo día. La siguiente compra en cada negocio es tu prueba:</p>
+        <ul>
+          <li>Abre la tarjeta en tu teléfono antes de llegar a caja y sube el brillo de la pantalla.</li>
+          <li>Pide que la lean. Si el lector no toma la pantalla, pide que escriban el número a mano.</li>
+          <li>Revisa que lo acumulado sea el mismo que tenías en el plástico.</li>
+        </ul>
+        <p>Solo cuando todo esté bien, corta la tarjeta de plástico y tírala. Cada una que sale es un punto menos de bulto en el bolsillo.</p>
+      </li>
+    </ol>
+
+    <h2>Cómo ordenar las tarjetas en el teléfono</h2>
+    <p>Con diez tarjetas en el celular, el problema cambia: ya no buscas en la cartera, buscas en la pantalla. Tres trucos:</p>
+    <ul>
+      <li><b>Borra las que no usas.</b> Si no fuiste a ese negocio en meses, sácala del teléfono. Siempre la puedes volver a pedir.</li>
+      <li><b>Pon arriba las de todos los días.</b> En muchas billeteras puedes mover las tarjetas o la más reciente queda arriba sola.</li>
+      <li><b>Ten a mano el acceso rápido.</b> En la mayoría de los teléfonos hay un atajo para abrir la billetera sin buscar el ícono. Revisa en los ajustes de tu teléfono cuál es el tuyo.</li>
+    </ul>
+
+    <h2>Errores comunes</h2>
+    <ul>
+      <li><b>Tirar el plástico antes de probar.</b> Si la tienda no reconoce tu cuenta digital, pierdes lo acumulado.</li>
+      <li><b>Guardar una foto en vez del código.</b> Una foto en la galería se pierde entre cientos. Si vas a guardar el código, que sea en la billetera.</li>
+      <li><b>Duplicar la tarjeta.</b> Si pediste la versión digital y además escaneaste el plástico, quizá tengas dos cuentas. Quédate con la que te dio el negocio.</li>
+      <li><b>Olvidar la copia de seguridad.</b> Antes de cambiar de celular, revisa que tu cuenta del teléfono guarde tus pases.</li>
+    </ul>
+
+    <h2>¿Y si la tarjeta es de sellos en papel?</h2>
+    <p>La tarjeta de lealtad de papel no tiene código, así que no hay nada que escanear. Tienes dos salidas: terminarla y canjear el premio, o preguntar si el negocio tiene versión digital. Si la tiene, pide que te pasen los sellos que ya llevas; muchos negocios lo hacen si les muestras la tarjeta.</p>
+    <p>¿Quieres ir tarjeta por tarjeta? Usa la herramienta para <a href="/pasar-tarjeta-de-plastico-al-celular/">pasar tu tarjeta de plástico al celular</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="guardar-tarjetas-de-lealtad-en-el-celular" />
+  <Sigue path={path} />
+</Base>

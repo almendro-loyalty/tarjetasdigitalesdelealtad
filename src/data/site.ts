@@ -1,0 +1,54 @@
+export const SITE = 'https://tarjetasdigitalesdelealtad.com';
+export const DOMINIO = 'tarjetasdigitalesdelealtad.com';
+export const NOMBRE = 'Cartera Flaca';
+export const almendroUrl = (campaign: string) =>
+  `https://merchant.almendroapp.com/business/sign_up?utm_source=tarjetasdigitalesdelealtad.com&utm_medium=referral&utm_campaign=${campaign}`;
+
+export const NAV = [
+  { href: '/guardar-tarjetas-de-lealtad-en-el-celular/', label: 'Guárdalas' },
+  { href: '/tarjeta-de-lealtad-en-iphone/', label: 'iPhone' },
+  { href: '/tarjeta-de-lealtad-en-android/', label: 'Android' },
+  { href: '/pasar-tarjeta-de-plastico-al-celular/', label: 'Vacía tu cartera' },
+];
+
+export const GUIAS = [
+  { href: '/guardar-tarjetas-de-lealtad-en-el-celular/', t: 'Guardar tarjetas de lealtad en el celular', d: 'Los 3 pasos para sacar tus tarjetas de la cartera, sin importar tu teléfono.' },
+  { href: '/pasar-tarjeta-de-plastico-al-celular/', t: 'Pasar tu tarjeta de plástico al celular', d: 'La herramienta: anota tus tarjetas y te decimos qué hacer con cada una.' },
+  { href: '/tarjeta-de-lealtad-en-iphone/', t: 'Tarjeta de lealtad en iPhone', d: 'Cómo agregarla al Wallet, mostrarla en caja y borrarla cuando ya no la uses.' },
+  { href: '/tarjeta-de-lealtad-en-android/', t: 'Tarjeta de lealtad en Android', d: 'Guardarla en la billetera del teléfono o escanear el código de la tuya.' },
+  { href: '/emitir-tarjeta-de-lealtad-para-mi-negocio/', t: 'Emitir tarjeta de lealtad para tu negocio', d: 'Si estás del otro lado de la caja: cómo dar tu propia tarjeta en el celular.' },
+];
+
+export const orgLd = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#org`,
+  name: NOMBRE,
+  url: `${SITE}/`,
+  logo: `${SITE}/icon-512.png`,
+  email: `hola@${DOMINIO}`,
+};
+
+export const websiteLd = {
+  '@type': 'WebSite',
+  '@id': `${SITE}/#web`,
+  name: NOMBRE,
+  url: `${SITE}/`,
+  inLanguage: 'es',
+  publisher: { '@id': `${SITE}/#org` },
+};
+
+export const breadcrumbLd = (items: { name: string; path: string }[]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: `${SITE}${it.path}` })),
+});
+
+export const faqLd = (qs: { q: string; a: string }[]) => ({
+  '@type': 'FAQPage',
+  mainEntity: qs.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+});
+
+export const howToLd = (name: string, steps: { name: string; text: string }[]) => ({
+  '@type': 'HowTo',
+  name,
+  step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text })),
+});

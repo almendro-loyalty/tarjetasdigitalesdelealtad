@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Etiqueta from '../components/Etiqueta.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/tarjeta-de-lealtad-en-iphone/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Tarjeta de lealtad en iPhone', path }];
+const pasos = [
+  { name: 'Consigue el enlace o el QR del negocio', text: 'Pide en caja el código QR de la tarjeta digital, o búscalo en la página, el correo o la app del negocio.' },
+  { name: 'Abre el enlace en tu iPhone', text: 'Escanea el QR con la cámara o toca el enlace. Si se abre dentro de otra app, ábrelo en el navegador del teléfono.' },
+  { name: 'Toca el botón para agregar a Wallet', text: 'Aparece una vista previa de la tarjeta. Revisa que el nombre del negocio sea el correcto y toca Agregar.' },
+  { name: 'Pruébala en tu siguiente compra', text: 'Abre Wallet, toca la tarjeta y muestra el código en caja. Revisa que lo acumulado coincida antes de tirar el plástico.' },
+];
+const faq = [
+  { q: '¿Puedo escanear cualquier tarjeta de plástico con Wallet?', a: 'Wallet de iPhone está pensada para guardar pases que emite el negocio. Para ver qué opciones tiene tu versión, abre Wallet y toca el botón de agregar; si tu tienda no aparece ni ofrece pase, pregunta en caja si tiene versión digital.' },
+  { q: '¿Necesito descargar la app de la tienda?', a: 'No, si la tienda ofrece el pase para Wallet. El pase se guarda directo en la app Wallet que ya trae tu iPhone.' },
+  { q: '¿Por qué no veo el botón para agregar a Wallet?', a: 'Suele pasar cuando el enlace se abre dentro de otra app, como una red social o un chat. Copia el enlace y ábrelo en el navegador del iPhone.' },
+];
+---
+<Base
+  title="Tarjeta de lealtad en iPhone: agrégala a tu Wallet"
+  description="Cómo agregar una tarjeta de lealtad a Wallet en tu iPhone, mostrarla en caja, cuidar lo acumulado y borrarla cuando ya no la uses. Paso a paso."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Agregar una tarjeta de lealtad a Wallet en iPhone', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>Tu tarjeta de lealtad en el iPhone, paso a paso</h1>
+  <p class="lead">Tu iPhone ya trae una cartera: la app Wallet. Ahí caben tus tarjetas de lealtad junto a tus boletos y pases. Te explicamos cómo llegan, cómo se usan en caja y qué hacer si tu tienda todavía no tiene versión digital.</p>
+  <Etiqueta n={0} />
+
+  <article class="prosa">
+    <h2>Cómo llega una tarjeta de lealtad a Wallet</h2>
+    <p>En el iPhone, una tarjeta de lealtad entra a Wallet como un <b>pase</b>: un archivo que prepara el negocio con su logo, tu nombre o número de socio, un código para leer en caja y, muchas veces, lo que llevas acumulado. Por eso el primer paso casi siempre lo da el negocio: te ofrece el pase y tú lo guardas.</p>
+    <p>Lo bueno de esto es que el pase es «tuyo y de la tienda» a la vez. Cuando el negocio actualiza tu saldo o tus sellos, el pase cambia en tu teléfono sin que hagas nada, siempre que tengas conexión en algún momento.</p>
+
+    <h2>Agregar la tarjeta, en 4 pasos</h2>
+    <ol class="pasos">
+      {pasos.map((p) => (<li><h3>{p.name}</h3><p>{p.text}</p></li>))}
+    </ol>
+    <p class="nota-caja">Los nombres exactos de botones y menús cambian con cada versión del sistema del iPhone. Si algo no coincide, busca «Wallet» en la ayuda de Ajustes de tu teléfono: ahí está la versión al día.</p>
+
+    <h2>Cómo mostrarla en caja</h2>
+    <ul>
+      <li><b>Ábrela antes de llegar.</b> Abre Wallet mientras haces fila y toca la tarjeta para que el código quede en pantalla.</li>
+      <li><b>Sube el brillo.</b> Los lectores de código leen mejor una pantalla brillante y sin reflejos.</li>
+      <li><b>Ten a la vista el número.</b> Si el lector no toma la pantalla, en el pase suele aparecer tu número de socio para que lo escriban a mano.</li>
+      <li><b>Atajo para abrir Wallet.</b> Muchos iPhone tienen un atajo para abrir Wallet sin buscar la app. Revisa en Ajustes, en la sección de Wallet, si está activado en el tuyo.</li>
+    </ul>
+
+    <h2>Lo acumulado: dónde verlo y cuándo se actualiza</h2>
+    <p>En el frente del pase suele verse lo más importante: tus sellos, tu saldo o el premio que te falta. Al tocar el botón de más opciones del pase aparecen los detalles: condiciones, teléfono del negocio, y opciones como recibir avisos del negocio o actualizar el pase de forma automática.</p>
+    <p>Si después de comprar no ves el cambio, espera unos minutos con internet y vuelve a abrir la tarjeta. Si sigue igual, pregunta en caja: quizá la compra no quedó registrada en tu cuenta.</p>
+
+    <h2>Si tu tienda no tiene pase para Wallet</h2>
+    <p>Pasa mucho, sobre todo con negocios pequeños. Tienes tres salidas:</p>
+    <ol>
+      <li><b>Pregunta.</b> Algunos negocios tienen versión digital y no la anuncian. Pregunta en caja si tienen la tarjeta para el celular.</li>
+      <li><b>Usa la app de la tienda,</b> si existe y la usas seguido. Revisa si adentro hay un botón para pasar la tarjeta a Wallet.</li>
+      <li><b>Quédate con el plástico solo para esa tienda.</b> Una tarjeta en la cartera es mucho mejor que diez.</li>
+    </ol>
+    <p>Para saber qué te conviene con cada una de tus tarjetas, usa la herramienta para <a href="/pasar-tarjeta-de-plastico-al-celular/">pasar tu tarjeta de plástico al celular</a>.</p>
+
+    <h2>Cómo borrar una tarjeta de Wallet</h2>
+    <p>Cuando ya no vas a un negocio, saca su tarjeta para que no estorbe. En general: abre Wallet, toca la tarjeta, toca el botón de más opciones y busca la opción para eliminar el pase. Antes de borrarla, canjea lo que tengas acumulado: al borrar el pase no siempre se borra tu cuenta en la tienda, pero quizá ya no tengas cómo mostrarla.</p>
+
+    <h2>Problemas comunes y cómo resolverlos</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Lo que pasa</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td>No aparece el botón para agregar</td><td>Abre el enlace en el navegador del iPhone, no dentro de una red social o un chat.</td></tr>
+        <tr><td>El lector no toma el código</td><td>Sube el brillo, limpia la pantalla o da tu número de socio.</td></tr>
+        <tr><td>Tengo la tarjeta dos veces</td><td>Borra la que no tenga tu saldo. Si dudas, pregunta en caja cuál es la buena.</td></tr>
+        <tr><td>Cambié de iPhone y no está</td><td>Entra con tu misma cuenta y revisa la copia de seguridad. Si no vuelve, pide el pase de nuevo al negocio.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>¿Y si tienes también un Android en casa?</h2>
+    <p>En Android las tarjetas llegan por caminos parecidos, con una diferencia: muchas billeteras de Android te dejan escanear el código de una tarjeta que ya tienes. Lo explicamos en la <a href="/tarjeta-de-lealtad-en-android/">guía de Android</a>. Si quieres el método completo para toda tu cartera, empieza por <a href="/guardar-tarjetas-de-lealtad-en-el-celular/">guardar tus tarjetas de lealtad en el celular</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="tarjeta-de-lealtad-en-iphone" />
+  <Sigue path={path} />
+</Base>

@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Etiqueta from '../components/Etiqueta.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/emitir-tarjeta-de-lealtad-para-mi-negocio/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Emitir tarjeta de lealtad', path }];
+const pasos = [
+  { name: 'Decide el premio y cuántas visitas cuesta', text: 'Elige un premio que tu cliente quiera y que a ti te cueste poco, y cuántos sellos hacen falta para ganarlo.' },
+  { name: 'Diseña la tarjeta', text: 'Logo, colores, premio y número de sellos. Que se entienda en un vistazo qué hay que hacer para ganar.' },
+  { name: 'Pon el QR donde tu cliente espera', text: 'Imprime el código QR de tu tarjeta y ponlo junto a la caja, en la mesa o en la barra.' },
+  { name: 'Sella en cada compra', text: 'Cada vez que tu cliente compra, le das su sello desde tu teléfono o tu computadora y su tarjeta se actualiza en su celular.' },
+];
+const faq = [
+  { q: '¿Mis clientes tienen que descargar una app?', a: 'Con una tarjeta digital para Wallet, no. Tu cliente escanea un QR y guarda la tarjeta en la billetera que ya trae su teléfono, como Apple Wallet o Google Wallet.' },
+  { q: '¿Cuántos sellos debe tener mi tarjeta?', a: 'Depende de cada cuánto vuelve tu cliente y de cuánto te cuesta el premio. Una tarjeta que se llena en pocas semanas motiva más que una que tarda un año. Haz la cuenta con tus números y prueba.' },
+  { q: '¿Puedo pasar a digital los sellos de mis tarjetas de papel?', a: 'Sí. Cuando un cliente te muestre su tarjeta de papel, dale en la digital los sellos que ya lleva y marca o recoge la de papel para que no se use dos veces.' },
+];
+---
+<Base
+  title="Emitir tarjeta de lealtad para tu negocio, en el celular"
+  description="Cómo emitir una tarjeta de lealtad digital para tu negocio: premio, número de sellos, diseño y QR en caja. Que tus clientes la guarden en el celular."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Emitir una tarjeta de lealtad digital para tu negocio', pasos), faqLd(faq)]}
+  sticky
+>
+  <Migas items={migas} />
+  <h1>¿Tienes negocio? Así emites tu propia tarjeta de lealtad</h1>
+  <p class="lead">Del otro lado de la caja también se nota la cartera gorda: tus clientes olvidan tu tarjeta, la pierden o la dejan en otra bolsa. Si tu tarjeta vive en su celular, siempre la traen.</p>
+  <Etiqueta n={0} texto="tarjetas de papel por imprimir:" />
+
+  <article class="prosa">
+    <h2>Qué significa emitir una tarjeta de lealtad digital</h2>
+    <p>Emitir tu tarjeta es crear la tarjeta de tu negocio y darle una a cada cliente que la quiera. En papel, eso es imprimir y sellar. En digital, tu tarjeta es un pase que tu cliente guarda en la billetera de su teléfono, con tu logo, tu premio y los sellos que lleva. Tú sellas desde tu teléfono o tu computadora y su tarjeta cambia en su celular.</p>
+    <p>Para tu cliente es lo mismo que en esta guía le pedimos hacer con todas sus tarjetas: <a href="/guardar-tarjetas-de-lealtad-en-el-celular/">guardarla en el celular</a> y mostrarla en caja. Para ti, la diferencia es que ya no imprimes, ya no te copian el sello y puedes ver quién vuelve.</p>
+
+    <h2>Las 4 decisiones antes de empezar</h2>
+    <ol class="pasos">
+      {pasos.map((p) => (<li><h3>{p.name}</h3><p>{p.text}</p></li>))}
+    </ol>
+
+    <h2>Cuántos sellos y qué premio: una cuenta de ejemplo</h2>
+    <p><span class="ejemplo">Ejemplo, en tu moneda</span></p>
+    <p>Supón que tu producto más vendido cuesta 50 y a ti te cuesta 20 hacerlo. Si regalas uno cada 10 compras, el premio te cuesta 20 (tu costo, no tu precio) y lo repartes entre 10 visitas: 2 por visita. Si ese cliente, por la tarjeta, viene una vez más al mes, ganas mucho más que esos 2.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Dato</th><th>Ejemplo</th><th>El tuyo</th></tr></thead>
+      <tbody>
+        <tr><td>Precio del producto premio</td><td>50</td><td>—</td></tr>
+        <tr><td>Lo que te cuesta hacerlo</td><td>20</td><td>—</td></tr>
+        <tr><td>Sellos para ganarlo</td><td>10</td><td>—</td></tr>
+        <tr><td>Costo del premio por visita</td><td>20 ÷ 10 = 2</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p>Haz la cuenta con tus números. Si el premio por visita te parece caro, sube los sellos o elige un premio que te cueste menos; si tus clientes vienen poco, baja los sellos para que lleguen al premio antes de olvidarse de ti.</p>
+
+    <h2>Cómo la recibe tu cliente</h2>
+    <p>El momento clave es la caja. Tu cliente ve el QR, lo escanea con la cámara y le aparece tu tarjeta con un botón para guardarla en su billetera. Desde ahí, en cada compra la muestra y tú le das su sello. No necesita descargar ninguna app ni crear una contraseña.</p>
+    <p>Lo que ayuda a que la guarden:</p>
+    <ul>
+      <li><b>Dilo en voz alta.</b> «¿Quieres tu tarjeta en el celular? Escanea aquí y hoy ya llevas tu primer sello.»</li>
+      <li><b>Regala el primer sello.</b> Una tarjeta que ya empezó se siente más cerca del premio.</li>
+      <li><b>Pon el QR donde se espera.</b> Junto a la caja o donde tu cliente espera su pedido, a la altura de los ojos.</li>
+    </ul>
+  </article>
+
+  <Almendro campaign="transicion" ampliada />
+
+  <article class="prosa">
+    <h2>Papel o digital: cómo decidir</h2>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th>Tarjeta de lealtad de papel</th><th>Tarjeta digital en el celular</th></tr></thead>
+      <tbody>
+        <tr><th>Dónde vive</th><td>En la cartera de tu cliente, si la trae</td><td>En la billetera de su teléfono</td></tr>
+        <tr><th>Cómo se sella</th><td>Con sello o firma</td><td>Con un toque, desde tu teléfono o tu computadora</td></tr>
+        <tr><th>Qué sabes de tu cliente</th><td>Nada</td><td>Quién vuelve y quién dejó de venir</td></tr>
+        <tr><th>Cómo lo invitas a volver</th><td>No puedes</td><td>Con una notificación en su celular</td></tr>
+      </tbody>
+    </table></div>
+    <p>La tarjeta de papel sirve para empezar y para probar si a tus clientes les interesa un premio. Cuando quieres saber quién vuelve y tener cómo invitarlo de nuevo, la digital hace lo que el papel no puede.</p>
+
+    <h2>Errores comunes al emitir tu tarjeta</h2>
+    <ul>
+      <li><b>Un premio que nadie quiere.</b> Pregunta a tus clientes de siempre qué les gustaría ganar.</li>
+      <li><b>Demasiados sellos.</b> Si nadie llega al premio, la tarjeta se olvida.</li>
+      <li><b>Reglas escondidas.</b> Si hay condiciones, que estén escritas en la tarjeta y sean pocas.</li>
+      <li><b>No ofrecerla.</b> Un QR en la pared que nadie menciona se queda en la pared. Ofrécela en cada cobro durante las primeras semanas.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    <p>¿Quieres ver cómo la vive tu cliente? Lee cómo se guarda una <a href="/tarjeta-de-lealtad-en-iphone/">tarjeta de lealtad en iPhone</a> y en <a href="/tarjeta-de-lealtad-en-android/">Android</a>.</p>
+  </article>
+
+  <Transicion campaign="emitir-tarjeta-de-lealtad-para-mi-negocio" titulo="Emite tu tarjeta digital hoy" />
+  <Sigue path={path} />
+</Base>

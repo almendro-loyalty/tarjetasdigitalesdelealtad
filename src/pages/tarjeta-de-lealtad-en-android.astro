@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Etiqueta from '../components/Etiqueta.astro';
+import Transicion from '../components/Transicion.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/tarjeta-de-lealtad-en-android/';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Tarjeta de lealtad en Android', path }];
+const pasos = [
+  { name: 'Revisa qué billetera tienes', text: 'Busca en tu teléfono la app de billetera. En muchos Android es la de Google; si no la tienes, búscala en la tienda de apps de tu teléfono.' },
+  { name: 'Si el negocio te da un pase, úsalo', text: 'Escanea el QR del negocio o toca su enlace y luego el botón para guardar en tu billetera. Es la mejor opción: lo acumulado se actualiza solo.' },
+  { name: 'Si no hay pase, escanea tu tarjeta', text: 'En la billetera, toca el botón para agregar, elige la opción de tarjeta de lealtad y escanea el código de barras o QR de tu plástico.' },
+  { name: 'Prueba en caja', text: 'En tu siguiente compra, abre la tarjeta y muestra el código. Si lo leen y lo acumulado aparece, ya puedes guardar el plástico en un cajón.' },
+];
+const faq = [
+  { q: '¿Qué diferencia hay entre el pase del negocio y escanear mi tarjeta?', a: 'El pase lo prepara el negocio y puede mostrar y actualizar lo acumulado. Cuando escaneas tu tarjeta, el teléfono solo guarda el código: sirve para mostrarlo en caja, pero lo acumulado lo ves en la tienda.' },
+  { q: '¿Mi tarjeta tiene que tener código para escanearla?', a: 'Sí. Si tu tarjeta solo tiene un número, algunas billeteras te dejan escribirlo, pero no todas las tiendas pueden leerlo así. Si es de sellos en papel, no hay nada que escanear.' },
+  { q: '¿Funciona igual en todas las marcas de teléfono?', a: 'El camino general es el mismo, pero los nombres de botones y menús cambian según la marca, la versión de Android y el país. Si algo no coincide, busca la ayuda de tu billetera dentro de la misma app.' },
+];
+---
+<Base
+  title="Tarjeta de lealtad en Android: guárdala en tu billetera"
+  description="Cómo guardar una tarjeta de lealtad en Android: usa el pase del negocio o escanea el código de tu tarjeta en la billetera del teléfono. Pasos y dudas."
+  path={path}
+  ld={[breadcrumbLd(migas), howToLd('Guardar una tarjeta de lealtad en Android', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <h1>Tu tarjeta de lealtad en Android, sin plástico</h1>
+  <p class="lead">En Android tienes dos caminos para sacar una tarjeta de la cartera: guardar el pase que te da el negocio o escanear tú mismo el código de la tarjeta que ya tienes. Te decimos cuándo usar cada uno.</p>
+  <Etiqueta n={0} />
+
+  <article class="prosa">
+    <h2>Dos caminos, una regla</h2>
+    <p>La regla es simple: <b>si el negocio te ofrece su pase, usa el pase</b>. Si no lo ofrece, escanea el código. Así se ven lado a lado:</p>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th>Pase del negocio</th><th>Escanear tu tarjeta</th></tr></thead>
+      <tbody>
+        <tr><th>Quién lo prepara</th><td>El negocio</td><td>Tú, con la cámara</td></tr>
+        <tr><th>Qué muestra</th><td>Logo, tu cuenta y, muchas veces, lo acumulado</td><td>El código de tu tarjeta</td></tr>
+        <tr><th>¿Se actualiza solo?</th><td>Sí, cuando el negocio lo cambia</td><td>No: lo acumulado lo ves en la tienda</td></tr>
+        <tr><th>Qué necesitas</th><td>El QR o enlace del negocio</td><td>Que tu tarjeta tenga código de barras o QR</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Paso a paso</h2>
+    <ol class="pasos">
+      {pasos.map((p) => (<li><h3>{p.name}</h3><p>{p.text}</p></li>))}
+    </ol>
+    <p class="nota-caja">Android cambia según la marca del teléfono, la versión del sistema y el país. Los pasos de arriba son el camino general; si un botón tiene otro nombre en tu teléfono, la ayuda dentro de tu billetera tiene la versión al día.</p>
+
+    <h2>Cómo escanear bien el código de tu tarjeta</h2>
+    <ul>
+      <li><b>Buena luz, sin reflejo.</b> Pon la tarjeta sobre una mesa, lejos de la ventana o de una lámpara que brille sobre el plástico.</li>
+      <li><b>Código completo en el cuadro.</b> Que se vean las barras de punta a punta, sin dedos encima.</li>
+      <li><b>Revisa el número.</b> Después de escanear, compara el número que guardó el teléfono con el impreso bajo el código.</li>
+      <li><b>Ponle un nombre claro.</b> «Farmacia del centro» se encuentra más rápido que el nombre de la cadena en letras chiquitas.</li>
+    </ul>
+    <p>Si el código está gastado o roto, no insistas: pide en caja una tarjeta nueva o la versión digital.</p>
+
+    <h2>Cómo mostrarla en caja</h2>
+    <p>Abre tu billetera, toca la tarjeta y muestra el código. Sube el brillo y, si el lector no lo toma, da el número que aparece en la tarjeta. Muchos teléfonos Android tienen un atajo para abrir la billetera desde la pantalla bloqueada o desde los accesos rápidos: búscalo en los ajustes de tu teléfono o de tu billetera.</p>
+
+    <h2>Si tu tarjeta es de sellos en papel</h2>
+    <p>Una tarjeta de lealtad de papel no tiene código, así que no hay nada que escanear. Pregunta si el negocio tiene versión digital y si te pueden pasar los sellos que ya llevas. Si no la tiene, termínala y canjea tu premio; una sola tarjeta de papel en la cartera no la engorda tanto.</p>
+
+    <h2>Ordenar y borrar tarjetas</h2>
+    <p>Cuando ya tienes varias, mantén el orden: borra las de negocios a los que no vas y deja a la mano las de todas las semanas. Para borrar una tarjeta, ábrela en tu billetera y busca en sus opciones la de eliminar o quitar. Antes, canjea lo que tengas: al borrar la tarjeta del teléfono no se borra tu cuenta en la tienda, pero quizá te quedes sin forma de mostrarla.</p>
+
+    <h2>Problemas comunes</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Lo que pasa</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td>No encuentro la opción de tarjeta de lealtad</td><td>Actualiza tu billetera desde la tienda de apps. Si aún no aparece, puede que tu versión o tu país no la tengan: usa el pase del negocio o su app.</td></tr>
+        <tr><td>El escáner no lee mi tarjeta</td><td>Cambia la luz, limpia el plástico o escribe el número a mano si la billetera lo permite.</td></tr>
+        <tr><td>En caja no leen la pantalla</td><td>Sube el brillo y pide que escriban el número. Algunos lectores viejos solo leen papel o plástico.</td></tr>
+        <tr><td>Cambié de teléfono</td><td>Entra con tu misma cuenta. Las tarjetas que escaneaste quizá tengas que escanearlas de nuevo: guarda el plástico hasta revisarlo.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>¿Y en iPhone?</h2>
+    <p>En iPhone, Wallet guarda sobre todo los pases que emite el negocio. Lee la <a href="/tarjeta-de-lealtad-en-iphone/">guía de iPhone</a>. Si vas a pasar toda tu cartera, empieza por los <a href="/guardar-tarjetas-de-lealtad-en-el-celular/">3 pasos para guardar tus tarjetas en el celular</a> o usa la herramienta para <a href="/pasar-tarjeta-de-plastico-al-celular/">pasar tu tarjeta de plástico al celular</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+  </article>
+
+  <Transicion campaign="tarjeta-de-lealtad-en-android" />
+  <Sigue path={path} />
+</Base>

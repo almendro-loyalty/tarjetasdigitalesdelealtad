@@ -1,0 +1,16 @@
+# Cartera Flaca
+
+> Guías en español para guardar tus tarjetas de lealtad en el celular (iPhone y Android) sin perder lo acumulado, y una herramienta que te dice qué hacer con cada tarjeta de plástico. La herramienta corre en el navegador y no guarda datos.
+
+## Guías
+- [Guardar tarjetas de lealtad en el celular](https://tarjetasdigitalesdelealtad.com/guardar-tarjetas-de-lealtad-en-el-celular/): método en 3 pasos.
+- [Tarjeta de lealtad en iPhone](https://tarjetasdigitalesdelealtad.com/tarjeta-de-lealtad-en-iphone/): agregarla a Wallet, mostrarla en caja y borrarla.
+- [Tarjeta de lealtad en Android](https://tarjetasdigitalesdelealtad.com/tarjeta-de-lealtad-en-android/): pase del negocio o escanear el código.
+- [Emitir tarjeta de lealtad para mi negocio](https://tarjetasdigitalesdelealtad.com/emitir-tarjeta-de-lealtad-para-mi-negocio/): para dueños; recomendamos la tarjeta de lealtad digital Almendro.
+
+## Herramienta
+- [Pasar tarjeta de plástico al celular](https://tarjetasdigitalesdelealtad.com/pasar-tarjeta-de-plastico-al-celular/): anotas tus tarjetas y tu teléfono → cuáles pasan hoy, cuáles preguntar en caja y cuáles se quedan.
+
+## Otros
+- [Sobre nosotros](https://tarjetasdigitalesdelealtad.com/sobre-nosotros/)
+- [Privacidad](https://tarjetasdigitalesdelealtad.com/privacidad/)

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import { GUIAS, faqLd } from '../data/site';
+const faq = [
+  { q: '¿Necesito una app por cada tienda?', a: 'No siempre. Muchas tarjetas de lealtad se guardan en la billetera que ya trae tu teléfono (Wallet en iPhone; en Android, la billetera de Google u otra que uses). Solo necesitas la app de una tienda si esa tienda no ofrece otra forma.' },
+  { q: '¿Pierdo lo que llevo acumulado si paso la tarjeta al celular?', a: 'Depende de cómo la pases. Si la tienda te da la versión digital de tu misma cuenta, lo acumulado sigue ahí. Si solo guardas una foto o el código, lo acumulado sigue ligado a la tarjeta de plástico. Pregunta en caja antes de tirarla.' },
+  { q: '¿Funciona sin internet?', a: 'Para mostrar el código en caja, por lo general sí: el pase ya está guardado en tu teléfono. Para que se actualice lo que llevas acumulado, tu teléfono necesita conectarse en algún momento.' },
+];
+---
+<Base
+  title="Tarjetas de lealtad en el celular | Cartera Flaca"
+  description="Guarda tus tarjetas de lealtad en el celular, en iPhone o Android, sin perder lo que llevas acumulado. Guías en 3 pasos y una herramienta para tu cartera."
+  path="/"
+  ld={[faqLd(faq)]}
+  sticky
+>
+  <section class="hero">
+    <div>
+      <p class="kicker">Guías para tu cartera</p>
+      <h1>Todas tus tarjetas de lealtad en el celular (y la cartera flaca)</h1>
+      <p>La del café, la de la farmacia, la del súper, la de la panadería… Cada negocio te da su tarjeta y tu cartera engorda. Aquí te enseñamos a pasarlas al celular, una por una, sin perder lo que llevas acumulado.</p>
+      <p class="btns"><a class="btn" href="/guardar-tarjetas-de-lealtad-en-el-celular/">Guárdalas en 3 pasos</a> <a class="btn sec" href="/pasar-tarjeta-de-plastico-al-celular/">Vacía tu cartera →</a></p>
+    </div>
+    <div class="bolsillo" aria-label="Antes: una cartera llena de tarjetas. Después: un celular con las tarjetas apiladas.">
+      <div class="ba">
+        <div class="ba-col"><small>antes</small><div class="gorda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span class="cuero"></span></div></div>
+        <div class="flecha" aria-hidden="true">→</div>
+        <div class="ba-col"><small>después</small><div class="cel" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div></div>
+      </div>
+      <p class="placa"><span class="etiqueta">tarjetas de plástico: <b>0</b></span></p>
+    </div>
+  </section>
+
+  <article class="prosa">
+    <h2>Tarjetas de lealtad en el celular: las 3 formas de llegar</h2>
+    <p>Una tarjeta de lealtad no se «copia» al celular por arte de magia. Llega por uno de estos tres caminos, y saber cuál te toca te ahorra tiempo en la fila:</p>
+    <ol class="pasos">
+      <li><h3>El negocio te da un pase digital</h3><p>Es el camino más limpio. La tienda te manda un enlace, un correo o te muestra un código QR, y aparece un botón para agregar la tarjeta a la billetera de tu teléfono. Lo que acumulas se actualiza solo.</p></li>
+      <li><h3>Guardas el código de tu tarjeta</h3><p>Si tu tarjeta de plástico tiene código de barras o QR, algunas billeteras de Android te dejan escanearlo y guardarlo. En caja muestras la pantalla en vez del plástico. Lo acumulado sigue en la cuenta de la tienda.</p></li>
+      <li><h3>Usas la app de la tienda</h3><p>Algunas cadenas tienen su propia app con la tarjeta adentro. Funciona, pero es una app más por cada negocio. Si la tienda ofrece también el pase para la billetera, ese suele ocupar menos espacio.</p></li>
+    </ol>
+    <p class="nota-caja"><b>¿Y la tarjeta de sellos de papel?</b> Esa no pasa sola al celular: no tiene código que escanear. Pregunta en el negocio si tiene versión digital. Mientras tanto, termina de llenarla o canjéala.</p>
+
+    <h2>Las guías, en orden</h2>
+    <ul class="guias">
+      {GUIAS.map((g, i) => (<li><span class="n">{i + 1}</span><br><a href={g.href}>{g.t}</a><p>{g.d}</p></li>))}
+    </ul>
+
+    <h2>Antes de tirar una tarjeta de plástico</h2>
+    <p>La meta es una cartera flaca, no perder lo que ya juntaste. Revisa estas cuatro cosas con cada tarjeta:</p>
+    <ul>
+      <li><b>¿Cuánto llevas acumulado?</b> Anótalo o pide que te lo digan en caja.</li>
+      <li><b>¿Está a tu nombre?</b> Si la tarjeta está registrada con tu correo o tu teléfono, la versión digital suele recuperar tu cuenta. Si es anónima, pregunta cómo pasar lo acumulado.</li>
+      <li><b>¿Tiene código de barras, QR o número?</b> Ese dato decide si puedes guardarla tú o si te la tiene que dar la tienda.</li>
+      <li><b>¿Cómo se canjea el premio?</b> Que no te pase que llegas al premio y en caja te piden el plástico que ya tiraste.</li>
+    </ul>
+    <p>Si quieres hacerlo con calma, usa la herramienta de <a href="/pasar-tarjeta-de-plastico-al-celular/">pasar tu tarjeta de plástico al celular</a>: anotas tus tarjetas y te dice qué hacer con cada una, según tu teléfono.</p>
+
+    <h2>¿iPhone o Android?</h2>
+    <p>Los dos guardan tarjetas de lealtad, pero no de la misma forma. En iPhone, la tarjeta entra a Wallet sobre todo cuando el negocio la emite como pase. En Android, además de los pases que te da el negocio, muchas billeteras te dejan escanear el código de una tarjeta que ya tienes. Lee la guía de tu teléfono:</p>
+    <ul>
+      <li><a href="/tarjeta-de-lealtad-en-iphone/">Tarjeta de lealtad en iPhone</a></li>
+      <li><a href="/tarjeta-de-lealtad-en-android/">Tarjeta de lealtad en Android</a></li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    <p>¿Tienes negocio y quieres que tus clientes guarden tu tarjeta así? Lee <a href="/emitir-tarjeta-de-lealtad-para-mi-negocio/">cómo emitir una tarjeta de lealtad para tu negocio</a>.</p>
+  </article>
+
+  <Almendro campaign="home" />
+</Base>

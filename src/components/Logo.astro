@@ -1,0 +1,5 @@
+---
+interface Props { size?: number }
+const { size = 40 } = Astro.props;
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 48 48"><rect x="5" y="13" width="38" height="25" rx="5" fill="var(--c1)" stroke="var(--c5)" stroke-width="2"/><rect x="8.5" y="16.5" width="31" height="18" rx="3" fill="none" stroke="var(--c2)" stroke-width="1.6" stroke-dasharray="3 2.2"/><rect x="26" y="6" width="13" height="20" rx="2.5" fill="var(--c5)" stroke="var(--c3)" stroke-width="2" transform="rotate(12 32 16)"/><path d="M29 11h7M29 14h5" stroke="var(--c3)" stroke-width="1.6" transform="rotate(12 32 16)"/></svg>
