@@ -71,7 +71,7 @@ const faq = [
     </div>
   </section>
 
-  <Transicion campaign="pasar-tarjeta-de-plastico-al-celular" id="transicion" oculto />
+  <Transicion id="transicion" oculto />
 
   <article class="prosa">
     <h2>Cómo decide la herramienta</h2>
@@ -239,6 +239,7 @@ function run() {
   $('#r-cel').querySelectorAll('b').forEach((b, k) => b.classList.toggle('vacia', k >= Math.min(cel, 5)));
   $('#res').hidden = false;
   trans.hidden = false;
+  document.dispatchEvent(new CustomEvent('alm:resultado'));
 }
 form.addEventListener('submit', (e) => {
   e.preventDefault();
