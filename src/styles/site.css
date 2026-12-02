@@ -193,3 +193,6 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 56px}
 .propiedad::before{content:'Un proyecto de Almendro Labs.';font-weight:800}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* T6: imagen humana del héroe (una sola, debajo de la herramienta del héroe) */
+.heroe-foto{margin:8px auto 36px;max-width:800px}
+.heroe-foto img{display:block;width:100%;height:auto;border:2px solid var(--c1d);border-radius:var(--r)}
