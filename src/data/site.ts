@@ -18,7 +18,7 @@ export const GUIAS = [
   { href: '/pasar-tarjeta-de-plastico-al-celular/', t: 'Pasar tu tarjeta de plástico al celular', d: 'La herramienta: anota tus tarjetas y te decimos qué hacer con cada una.' },
   { href: '/tarjeta-de-lealtad-en-iphone/', t: 'Tarjeta de lealtad en iPhone', d: 'Cómo agregarla al Wallet, mostrarla en caja y borrarla cuando ya no la uses.' },
   { href: '/tarjeta-de-lealtad-en-android/', t: 'Tarjeta de lealtad en Android', d: 'Guardarla en la billetera del teléfono o escanear el código de la tuya.' },
-  { href: '/emitir-tarjeta-de-lealtad-para-mi-negocio/', t: 'Emitir tarjeta de lealtad para tu negocio', d: 'Si estás del otro lado de la caja: cómo dar tu propia tarjeta en el celular.' },
+  { href: '/emitir-tarjeta-de-lealtad-para-mi-negocio/', t: 'Pídele tu tarjeta en el celular a tu negocio favorito', d: 'Si tu café de siempre sigue con tarjeta de papel: qué decirle, el mensaje listo para mandarle y qué gana su negocio.' },
 ];
 
 export const orgLd = {
