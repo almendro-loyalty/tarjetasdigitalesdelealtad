@@ -4,6 +4,7 @@ import Migas from '../components/Migas.astro';
 import Transicion from '../components/Transicion.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/pasar-tarjeta-de-plastico-al-celular/';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Pasar tarjeta de plástico al celular', path }];
 const ejemplo = [
@@ -129,6 +130,7 @@ const faq = [
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </article>
 
+  <BloqueGuia tema="tus plásticos pasados al celular" ruta="/pasar-tarjeta-de-plastico-al-celular/" />
   <Sigue path={path} />
 </Base>
 

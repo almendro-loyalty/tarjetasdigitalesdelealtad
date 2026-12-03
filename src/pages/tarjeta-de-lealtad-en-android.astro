@@ -5,6 +5,7 @@ import Etiqueta from '../components/Etiqueta.astro';
 import Transicion from '../components/Transicion.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/tarjeta-de-lealtad-en-android/';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Tarjeta de lealtad en Android', path }];
 const pasos = [
@@ -85,6 +86,7 @@ const faq = [
     {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
   </article>
 
+  <BloqueGuia tema="tu Android" ruta="/tarjeta-de-lealtad-en-android/" />
   <Transicion />
   <Sigue path={path} />
 </Base>

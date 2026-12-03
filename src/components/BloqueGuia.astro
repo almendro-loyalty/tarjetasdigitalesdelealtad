@@ -1,0 +1,14 @@
+---
+// Bloque corto al final de cada guía (Fase 2, aprobado por Juan el 3-dic-2026). Estilo: clases ya existentes del sitio.
+import { almendroUrl } from '../data/site';
+interface Props { tema: string; ruta: string }
+const { tema, ruta } = Astro.props;
+const link = almendroUrl('recomienda', ruta);
+const msg = "Vi esto y pensé en tu negocio: tu tarjeta de lealtad puede ir directo al celular de tus clientes, sin plástico. Se prueba 7 días gratis:";
+const href = `https://wa.me/?text=${encodeURIComponent(`${msg} ${link}`)}`;
+---
+<aside class="nota-caja" data-bloque="recomienda" aria-label="Nuestra recomendación">
+  <p>Tu cartera ya bajó de peso con {tema}. ¿Tu cafetería favorita todavía te da tarjeta de plástico o de papel? Mándale esto: con la tarjeta de lealtad digital Almendro, la suya va directo al celular de sus clientes.</p>
+  <p>Para el dueño, sin sorpresas: se prueba 7 días sin tarjeta de crédito, y lo que no tiene es referidos y cashback.</p>
+  <a class="btn" href={href} target="_blank" rel="noopener sponsored">Mándaselo por WhatsApp →</a>
+</aside>
